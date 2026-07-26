@@ -1,5 +1,10 @@
 import simulation
 import analysis
+import visualization
+
+
+last_results = None
+last_sample_paths = None
 
 
 def get_number(prompt):
@@ -39,7 +44,9 @@ while True:
     print("====================================")
     print()
     print("[1] Run investment simulation")
-    print("[2] Exit")
+    print("[2] Show outcome histogram")
+    print("[3] Show sample growth paths")
+    print("[4] Exit")
 
     choice = input("\nChoose an option: ")
 
@@ -51,7 +58,7 @@ while True:
         simulations = get_simulations("Number of simulations: ")
         goal_amount = get_number("Goal amount: ")
 
-        results = simulation.simulate_investment(
+        last_results = simulation.simulate_investment(
             starting_amount,
             expected_return,
             volatility,
@@ -59,10 +66,18 @@ while True:
             simulations
         )
 
-        average = analysis.calculate_average(results)
-        best_case = analysis.calculate_best_case(results)
-        worst_case = analysis.calculate_worst_case(results)
-        goal_probability = analysis.calculate_probability_of_goal(results, goal_amount)
+        last_sample_paths = simulation.generate_sample_paths(
+            starting_amount,
+            expected_return,
+            volatility,
+            years,
+            path_count=5
+        )
+
+        average = analysis.calculate_average(last_results)
+        best_case = analysis.calculate_best_case(last_results)
+        worst_case = analysis.calculate_worst_case(last_results)
+        goal_probability = analysis.calculate_probability_of_goal(last_results, goal_amount)
 
         print()
         print("Simulation Results")
@@ -73,6 +88,18 @@ while True:
         print(f"Chance of reaching goal: {goal_probability:.2f}%")
 
     elif choice == "2":
+        if last_results is None:
+            print("Run a simulation first before showing the chart.")
+        else:
+            visualization.create_outcome_histogram(last_results)
+
+    elif choice == "3":
+        if last_sample_paths is None:
+            print("Run a simulation first before showing the chart.")
+        else:
+            visualization.create_sample_paths_chart(last_sample_paths)
+
+    elif choice == "4":
         print("Thanks for using the Monte Carlo Investment Simulator!")
         break
 
