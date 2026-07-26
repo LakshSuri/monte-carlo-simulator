@@ -75,16 +75,25 @@ while True:
         )
 
         average = analysis.calculate_average(last_results)
+        median = analysis.calculate_median(last_results)
+        percentile_10 = analysis.calculate_percentile(last_results, 10)
+        percentile_90 = analysis.calculate_percentile(last_results, 90)
         best_case = analysis.calculate_best_case(last_results)
         worst_case = analysis.calculate_worst_case(last_results)
-        goal_probability = analysis.calculate_probability_of_goal(last_results, goal_amount)
+        goal_probability = analysis.calculate_probability_of_goal(
+            last_results,
+            goal_amount
+        )
 
         print()
         print("Simulation Results")
         print("------------------")
         print(f"Average ending value: ${average:,.2f}")
-        print(f"Best case: ${best_case:,.2f}")
-        print(f"Worst case: ${worst_case:,.2f}")
+        print(f"Median ending value:  ${median:,.2f}")
+        print(f"10th percentile:       ${percentile_10:,.2f}")
+        print(f"90th percentile:       ${percentile_90:,.2f}")
+        print(f"Best case:             ${best_case:,.2f}")
+        print(f"Worst case:            ${worst_case:,.2f}")
         print(f"Chance of reaching goal: {goal_probability:.2f}%")
 
     elif choice == "2":

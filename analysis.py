@@ -2,12 +2,30 @@ def calculate_average(results):
     return sum(results) / len(results)
 
 
+def calculate_median(results):
+    sorted_results = sorted(results)
+    middle = len(sorted_results) // 2
+
+    if len(sorted_results) % 2 == 0:
+        return (sorted_results[middle - 1] + sorted_results[middle]) / 2
+
+    return sorted_results[middle]
+
+
 def calculate_best_case(results):
     return max(results)
 
 
 def calculate_worst_case(results):
     return min(results)
+
+
+def calculate_percentile(results, percentile):
+    sorted_results = sorted(results)
+
+    index = int((percentile / 100) * (len(sorted_results) - 1))
+
+    return sorted_results[index]
 
 
 def calculate_probability_of_goal(results, goal_amount):
