@@ -5,6 +5,7 @@ import visualization
 
 last_results = None
 last_sample_paths = None
+last_scenario_summaries = None
 
 
 def get_number(prompt):
@@ -64,7 +65,8 @@ while True:
     print("[2] Show outcome histogram")
     print("[3] Show sample growth paths")
     print("[4] Compare investment scenarios")
-    print("[5] Exit")
+    print("[5] Show scenario comparison chart")
+    print("[6] Exit")
 
     choice = input("\nChoose an option: ")
 
@@ -127,6 +129,8 @@ while True:
             ("Aggressive", 0.10, 0.22)
         ]
 
+        last_scenario_summaries = []
+
         print()
         print("Scenario Comparison")
         print("-------------------")
@@ -146,6 +150,12 @@ while True:
                 goal_amount
             )
 
+            summary["name"] = name
+            summary["expected_return"] = expected_return
+            summary["volatility"] = volatility
+
+            last_scenario_summaries.append(summary)
+
             print()
             print(name)
             print("-" * len(name))
@@ -158,6 +168,14 @@ while True:
             print(f"Loss probability: {summary['loss_probability']:.2f}%")
 
     elif choice == "5":
+        if last_scenario_summaries is None:
+            print("Compare investment scenarios first before showing the chart.")
+        else:
+            visualization.create_scenario_comparison_chart(
+                last_scenario_summaries
+            )
+
+    elif choice == "6":
         print("Thanks for using the Monte Carlo Investment Simulator!")
         break
 
