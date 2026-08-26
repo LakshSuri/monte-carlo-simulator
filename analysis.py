@@ -44,3 +44,16 @@ def calculate_probability_of_loss(results, starting_amount):
             count += 1
 
     return (count / len(results)) * 100
+
+
+def summarize_results(results, starting_amount, goal_amount):
+    return {
+        "average": calculate_average(results),
+        "median": calculate_median(results),
+        "percentile_10": calculate_percentile(results, 10),
+        "percentile_90": calculate_percentile(results, 90),
+        "best_case": calculate_best_case(results),
+        "worst_case": calculate_worst_case(results),
+        "goal_probability": calculate_probability_of_goal(results, goal_amount),
+        "loss_probability": calculate_probability_of_loss(results, starting_amount)
+    }

@@ -43,6 +43,17 @@ def get_simulations(prompt):
             print("Please enter a valid whole number.")
 
 
+def print_summary(summary):
+    print(f"Average ending value:    ${summary['average']:,.2f}")
+    print(f"Median ending value:     ${summary['median']:,.2f}")
+    print(f"10th percentile:         ${summary['percentile_10']:,.2f}")
+    print(f"90th percentile:         ${summary['percentile_90']:,.2f}")
+    print(f"Best case:               ${summary['best_case']:,.2f}")
+    print(f"Worst case:              ${summary['worst_case']:,.2f}")
+    print(f"Chance of reaching goal: {summary['goal_probability']:.2f}%")
+    print(f"Probability of loss:     {summary['loss_probability']:.2f}%")
+
+
 while True:
     print()
     print("====================================")
@@ -52,7 +63,8 @@ while True:
     print("[1] Run investment simulation")
     print("[2] Show outcome histogram")
     print("[3] Show sample growth paths")
-    print("[4] Exit")
+    print("[4] Compare investment scenarios")
+    print("[5] Exit")
 
     choice = input("\nChoose an option: ")
 
@@ -80,34 +92,16 @@ while True:
             path_count=5
         )
 
-        average = analysis.calculate_average(last_results)
-        median = analysis.calculate_median(last_results)
-        percentile_10 = analysis.calculate_percentile(last_results, 10)
-        percentile_90 = analysis.calculate_percentile(last_results, 90)
-        best_case = analysis.calculate_best_case(last_results)
-        worst_case = analysis.calculate_worst_case(last_results)
-
-        goal_probability = analysis.calculate_probability_of_goal(
+        summary = analysis.summarize_results(
             last_results,
+            starting_amount,
             goal_amount
-        )
-
-        loss_probability = analysis.calculate_probability_of_loss(
-            last_results,
-            starting_amount
         )
 
         print()
         print("Simulation Results")
         print("------------------")
-        print(f"Average ending value:    ${average:,.2f}")
-        print(f"Median ending value:     ${median:,.2f}")
-        print(f"10th percentile:         ${percentile_10:,.2f}")
-        print(f"90th percentile:         ${percentile_90:,.2f}")
-        print(f"Best case:               ${best_case:,.2f}")
-        print(f"Worst case:              ${worst_case:,.2f}")
-        print(f"Chance of reaching goal: {goal_probability:.2f}%")
-        print(f"Probability of loss:     {loss_probability:.2f}%")
+        print_summary(summary)
 
     elif choice == "2":
         if last_results is None:
@@ -122,6 +116,48 @@ while True:
             visualization.create_sample_paths_chart(last_sample_paths)
 
     elif choice == "4":
+        starting_amount = get_number("Starting investment amount: ")
+        years = get_years("Number of years: ")
+        simulations = get_simulations("Number of simulations per scenario: ")
+        goal_amount = get_number("Goal amount: ")
+
+        scenarios = [
+            ("Conservative", 0.04, 0.08),
+            ("Moderate", 0.07, 0.15),
+            ("Aggressive", 0.10, 0.22)
+        ]
+
+        print()
+        print("Scenario Comparison")
+        print("-------------------")
+
+        for name, expected_return, volatility in scenarios:
+            results = simulation.simulate_investment(
+                starting_amount,
+                expected_return,
+                volatility,
+                years,
+                simulations
+            )
+
+            summary = analysis.summarize_results(
+                results,
+                starting_amount,
+                goal_amount
+            )
+
+            print()
+            print(name)
+            print("-" * len(name))
+            print(f"Expected return: {expected_return * 100:.0f}%")
+            print(f"Volatility:      {volatility * 100:.0f}%")
+            print(f"Median value:    ${summary['median']:,.2f}")
+            print(f"10th percentile: ${summary['percentile_10']:,.2f}")
+            print(f"90th percentile: ${summary['percentile_90']:,.2f}")
+            print(f"Goal probability: {summary['goal_probability']:.2f}%")
+            print(f"Loss probability: {summary['loss_probability']:.2f}%")
+
+    elif choice == "5":
         print("Thanks for using the Monte Carlo Investment Simulator!")
         break
 
