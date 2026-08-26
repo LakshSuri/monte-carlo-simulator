@@ -8,37 +8,43 @@ last_sample_paths = None
 last_scenario_summaries = None
 
 
-def get_number(prompt):
+def get_positive_number(prompt):
     while True:
         try:
-            return float(input(prompt))
+            value = float(input(prompt))
+
+            if value > 0:
+                return value
+
+            print("Please enter a number greater than 0.")
+
         except ValueError:
             print("Please enter a valid number.")
 
 
-def get_years(prompt):
+def get_nonnegative_number(prompt):
     while True:
         try:
-            years = int(input(prompt))
+            value = float(input(prompt))
 
-            if years > 0:
-                return years
+            if value >= 0:
+                return value
 
-            print("Please enter a number greater than 0.")
+            print("Please enter a number that is 0 or greater.")
 
         except ValueError:
-            print("Please enter a valid whole number.")
+            print("Please enter a valid number.")
 
 
-def get_simulations(prompt):
+def get_positive_integer(prompt):
     while True:
         try:
-            simulations = int(input(prompt))
+            value = int(input(prompt))
 
-            if simulations > 0:
-                return simulations
+            if value > 0:
+                return value
 
-            print("Please enter a number greater than 0.")
+            print("Please enter a whole number greater than 0.")
 
         except ValueError:
             print("Please enter a valid whole number.")
@@ -71,12 +77,16 @@ while True:
     choice = input("\nChoose an option: ")
 
     if choice == "1":
-        starting_amount = get_number("Starting investment amount: ")
-        expected_return = get_number("Expected yearly return (%): ") / 100
-        volatility = get_number("Market volatility (%): ") / 100
-        years = get_years("Number of years: ")
-        simulations = get_simulations("Number of simulations: ")
-        goal_amount = get_number("Goal amount: ")
+        starting_amount = get_positive_number("Starting investment amount: ")
+        expected_return = get_nonnegative_number(
+            "Expected yearly return (%): "
+        ) / 100
+        volatility = get_nonnegative_number(
+            "Market volatility (%): "
+        ) / 100
+        years = get_positive_integer("Number of years: ")
+        simulations = get_positive_integer("Number of simulations: ")
+        goal_amount = get_positive_number("Goal amount: ")
 
         last_results = simulation.simulate_investment(
             starting_amount,
@@ -118,10 +128,12 @@ while True:
             visualization.create_sample_paths_chart(last_sample_paths)
 
     elif choice == "4":
-        starting_amount = get_number("Starting investment amount: ")
-        years = get_years("Number of years: ")
-        simulations = get_simulations("Number of simulations per scenario: ")
-        goal_amount = get_number("Goal amount: ")
+        starting_amount = get_positive_number("Starting investment amount: ")
+        years = get_positive_integer("Number of years: ")
+        simulations = get_positive_integer(
+            "Number of simulations per scenario: "
+        )
+        goal_amount = get_positive_number("Goal amount: ")
 
         scenarios = [
             ("Conservative", 0.04, 0.08),
