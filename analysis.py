@@ -22,9 +22,7 @@ def calculate_worst_case(results):
 
 def calculate_percentile(results, percentile):
     sorted_results = sorted(results)
-
     index = int((percentile / 100) * (len(sorted_results) - 1))
-
     return sorted_results[index]
 
 
@@ -33,6 +31,16 @@ def calculate_probability_of_goal(results, goal_amount):
 
     for result in results:
         if result >= goal_amount:
+            count += 1
+
+    return (count / len(results)) * 100
+
+
+def calculate_probability_of_loss(results, starting_amount):
+    count = 0
+
+    for result in results:
+        if result < starting_amount:
             count += 1
 
     return (count / len(results)) * 100
