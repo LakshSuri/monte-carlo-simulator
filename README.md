@@ -1,5 +1,7 @@
 # Monte Carlo Investment Simulator
 
+**[Coding Journey — Portfolio Hub](https://github.com/LakshSuri/coding-journey)**
+
 A Python project that simulates thousands of possible investment outcomes using Monte Carlo methods.
 
 I built this project to learn more about probability, risk, financial modeling, and how simulations can be used to explore different investment scenarios.
