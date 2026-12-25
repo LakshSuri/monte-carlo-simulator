@@ -150,7 +150,7 @@ def correlation(hero, style_chart, show_chart):
         fig = go.Figure()
 
         fig.add_trace(
-            go.Scattergl(
+            go.Scatter(
                 x=logs[:3000, 0],
                 y=logs[:3000, 1],
                 mode="markers",
