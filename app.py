@@ -7,6 +7,11 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from estimator_workspaces import (
+    variance_reduction,
+    convergence_efficiency
+)
+
 from gbm import gbm_paths
 from benchmarks import gbm_moments
 from uncertainty import estimate_mean
@@ -140,7 +145,9 @@ def sidebar():
             "Research workspace",
             [
                 "Overview",
-                "Monte Carlo Simulation"
+                "Monte Carlo Simulation",
+                "Variance Reduction",
+                "Convergence & Efficiency"
             ]
         )
 
@@ -679,5 +686,9 @@ if page == "Overview":
     overview()
 elif page == "Monte Carlo Simulation":
     simulation()
+elif page == "Variance Reduction":
+    variance_reduction(hero, style_chart, show_chart)
+elif page == "Convergence & Efficiency":
+    convergence_efficiency(hero, style_chart, show_chart)
 
 footer()
