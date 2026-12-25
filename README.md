@@ -2,7 +2,7 @@
 
 A computational research project investigating stochastic simulation, variance reduction, numerical convergence and financial risk measurement. Established 2026.
 
-**[Coding Journey — Portfolio Hub](https://lakshsuri.github.io/coding-journey/#projects) · [Technical Report](research/technical_report.md) · [Research Data](results/data/) · [Releases](https://github.com/LakshSuri/monte-carlo-simulator/releases)**
+**[Coding Journey — Portfolio Hub](https://lakshsuri.github.io/coding-journey/#projects) · [Live Application](https://monte-carlo-research-lab.streamlit.app/) · [Technical Report](research/technical_report.md) · [Research Data](results/data/) · [Releases](https://github.com/LakshSuri/monte-carlo-simulator/releases)**
 
 ---
 
