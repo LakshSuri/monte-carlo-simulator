@@ -50,47 +50,47 @@ The study addresses six principal questions.
 
 The baseline asset process follows geometric Brownian motion.
 
-$$
+```math
 dS_t = \mu S_t\,dt + \sigma S_t\,dW_t
-$$
+```
 
 Its exact transition over a time interval is
 
-$$
+```math
 S_{t+\Delta t} =
 S_t \exp\left[
 \left(\mu-\frac{\sigma^2}{2}\right)\Delta t
 +\sigma\sqrt{\Delta t}Z
 \right]
-$$
+```
 
 where
 
-$$
+```math
 Z \sim \mathcal{N}(0,1)
-$$
+```
 
 The annual arithmetic return assumption is converted into a
 continuously compounded drift.
 
-$$
+```math
 \mu = \ln(1+r)
-$$
+```
 
 This parameterization produces the following expected terminal value.
 
-$$
+```math
 \mathbb{E}[S_T] = S_0(1+r)^T
-$$
+```
 
 The analytical variance is
 
-$$
+```math
 \operatorname{Var}(S_T)
 =
 S_0^2 e^{2\mu T}
 \left(e^{\sigma^2T}-1\right)
-$$
+```
 
 These analytical expressions provide benchmarks for numerical
 validation.
@@ -99,25 +99,25 @@ validation.
 
 For independent observations, the sample mean estimator is
 
-$$
+```math
 \hat{\theta}_N =
 \frac{1}{N}\sum_{i=1}^{N}X_i
-$$
+```
 
 The estimated standard error is
 
-$$
+```math
 SE(\hat{\theta}_N)=\frac{s}{\sqrt{N}}
-$$
+```
 
-where $s$ is the sample standard deviation.
+where $`s`$ is the sample standard deviation.
 
 Under standard finite-variance assumptions, Monte Carlo root mean
 squared error decreases at the rate
 
-$$
+```math
 O(N^{-1/2})
-$$
+```
 
 Consequently, reducing sampling error by a factor of ten generally
 requires approximately one hundred times as many independent samples.
@@ -126,10 +126,10 @@ requires approximately one hundred times as many independent samples.
 
 Approximate two-sided confidence intervals are constructed using
 
-$$
+```math
 \hat{\theta}_N \pm
 z_{1-\alpha/2}SE(\hat{\theta}_N)
-$$
+```
 
 These intervals quantify sampling uncertainty under the assumed
 model. Parameter uncertainty and model misspecification are outside
@@ -144,9 +144,9 @@ their scope.
 Antithetic sampling pairs a standard normal observation with its
 negative.
 
-$$
+```math
 Y_i=\frac{f(Z_i)+f(-Z_i)}{2}
-$$
+```
 
 The estimator averages independent pairs.
 
@@ -158,17 +158,17 @@ each pair.
 
 A control variate uses an auxiliary variable with a known expectation.
 
-$$
+```math
 Y=X-\beta(C-\mathbb{E}[C])
-$$
+```
 
 The variance-minimizing coefficient is
 
-$$
+```math
 \beta^*=
 \frac{\operatorname{Cov}(X,C)}
 {\operatorname{Var}(C)}
-$$
+```
 
 When the control is strongly correlated with the target variable,
 the adjusted estimator can substantially reduce sampling error.
@@ -192,20 +192,20 @@ the adjusted estimator can substantially reduce sampling error.
 
 The analytical expected terminal value is
 
-$$
+```math
 100(1.07)^2=114.49
-$$
+```
 
 Estimator accuracy is measured using root mean squared error.
 
-$$
+```math
 RMSE=
 \sqrt{
 \frac{1}{R}
 \sum_{j=1}^{R}
 (\hat{\theta}_j-\theta)^2
 }
-$$
+```
 
 ### 4.2 Experimental results
 
@@ -240,11 +240,11 @@ Numerical accuracy is evaluated alongside computational runtime.
 
 The efficiency measure is defined as
 
-$$
+```math
 C=RMSE^2 \times t
-$$
+```
 
-where $t$ represents median execution time in milliseconds.
+where $`t`$ represents median execution time in milliseconds.
 
 Lower values indicate a more favorable combination of squared error
 and measured runtime.
@@ -286,40 +286,40 @@ background activity and numerical library versions.
 
 Let terminal loss be defined as
 
-$$
+```math
 L=-\left(\frac{S_T}{S_0}-1\right)
-$$
+```
 
-Value at Risk at confidence level $\alpha$ is
+Value at Risk at confidence level $`\alpha`$ is
 
-$$
+```math
 VaR_\alpha(L)=
 \inf\{l:P(L\leq l)\geq\alpha\}
-$$
+```
 
 ### 6.2 Expected shortfall
 
 Expected shortfall measures the average loss within the upper
 tail of the loss distribution.
 
-$$
+```math
 ES_\alpha(L)=
 \frac{1}{1-\alpha}
 \int_\alpha^1 VaR_u(L)\,du
-$$
+```
 
 ### 6.3 Downside deviation
 
-Downside deviation relative to a target return $\tau$ is
+Downside deviation relative to a target return $`\tau`$ is
 
-$$
+```math
 DD=
 \sqrt{
 \frac{1}{N}
 \sum_{i=1}^{N}
 \min(R_i-\tau,0)^2
 }
-$$
+```
 
 ### 6.4 Experimental findings
 
@@ -348,13 +348,13 @@ reflecting the severity of losses beyond the quantile threshold.
 Maximum drawdown measures the largest observed decline from a
 previous peak.
 
-$$
+```math
 MDD=
 \max_{0\leq t\leq T}
 \left(
 1-\frac{S_t}{\max_{0\leq u\leq t}S_u}
 \right)
-$$
+```
 
 Unlike terminal loss, maximum drawdown depends on the entire
 simulated trajectory.
@@ -385,29 +385,29 @@ observation dates.
 The jump-diffusion model introduces discontinuous price movements
 through a compound Poisson process.
 
-$$
+```math
 \frac{dS_t}{S_{t^-}}
 =
 (\mu-\lambda\kappa)dt
 +\sigma dW_t
 +(J-1)dN_t
-$$
+```
 
-Here $\lambda$ is the expected annual jump frequency and
-$N_t$ is a Poisson counting process.
+Here $`\lambda`$ is the expected annual jump frequency and
+$`N_t`$ is a Poisson counting process.
 
 Jump multipliers follow a lognormal distribution.
 
-$$
+```math
 \ln J\sim\mathcal{N}(\mu_J,\sigma_J^2)
-$$
+```
 
 The compensator is
 
-$$
+```math
 \kappa=
 e^{\mu_J+\sigma_J^2/2}-1
-$$
+```
 
 The compensated drift preserves the specified expected growth
 rate under the model assumptions.
@@ -439,43 +439,43 @@ tail behavior while maintaining similar expected terminal values.
 Correlated Gaussian innovations are generated through Cholesky
 decomposition.
 
-For a positive-definite correlation matrix $R$,
+For a positive-definite correlation matrix $`R`$,
 
-$$
+```math
 R=LL^\top
-$$
+```
 
 Independent standard normal innovations are transformed using
 
-$$
+```math
 \epsilon=LZ
-$$
+```
 
-This produces innovations with covariance matrix $R$.
+This produces innovations with covariance matrix $`R`$.
 
 ### 9.1 Portfolio variance
 
-For portfolio weights $w$ and return covariance matrix $\Sigma$,
+For portfolio weights $`w`$ and return covariance matrix $`\Sigma`$,
 
-$$
+```math
 \sigma_p^2=w^\top\Sigma w
-$$
+```
 
 The experiment considers two equally weighted assets with identical
 return and volatility assumptions.
 
 For a one-year horizon, the exact portfolio return variance is
 
-$$
+```math
 \sigma_p^2=
 \frac{(1+r)^2}{2}
 \left[
 e^{\sigma^2}-1+
 e^{\rho\sigma^2}-1
 \right]
-$$
+```
 
-where $\rho$ denotes log-return correlation.
+where $`\rho`$ denotes log-return correlation.
 
 ### 9.2 Experimental findings
 
@@ -506,45 +506,45 @@ specified equal-weight assumptions.
 The Ornstein–Uhlenbeck process provides a model for mean-reverting
 stochastic dynamics.
 
-$$
+```math
 dX_t=\kappa(\theta-X_t)dt+\sigma dW_t
-$$
+```
 
 The exact transition for positive mean-reversion speed is
 
-$$
+```math
 X_{t+\Delta t}
 =
 \theta+(X_t-\theta)e^{-\kappa\Delta t}
 +
 \sigma
 \sqrt{\frac{1-e^{-2\kappa\Delta t}}{2\kappa}}Z
-$$
+```
 
 ### 10.1 Theoretical moments
 
 The conditional expectation is
 
-$$
+```math
 \mathbb{E}[X_t]
 =
 \theta+(X_0-\theta)e^{-\kappa t}
-$$
+```
 
 The conditional variance is
 
-$$
+```math
 \operatorname{Var}(X_t)
 =
 \frac{\sigma^2}{2\kappa}
 (1-e^{-2\kappa t})
-$$
+```
 
 The half-life of a deviation from the long-run mean is
 
-$$
+```math
 t_{1/2}=\frac{\ln 2}{\kappa}
-$$
+```
 
 ### 10.2 Experimental parameters
 
@@ -577,11 +577,11 @@ the long-run mean.
 
 The stationary variance is
 
-$$
+```math
 \lim_{t\to\infty}\operatorname{Var}(X_t)
 =
 \frac{\sigma^2}{2\kappa}
-$$
+```
 
 At a reversion speed of 2, the theoretical stationary variance
 is 0.0625.
