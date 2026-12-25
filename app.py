@@ -12,6 +12,11 @@ from estimator_workspaces import (
     convergence_efficiency
 )
 
+from risk_workspaces import (
+    tail_risk,
+    jump_diffusion
+)
+
 from gbm import gbm_paths
 from benchmarks import gbm_moments
 from uncertainty import estimate_mean
@@ -147,7 +152,9 @@ def sidebar():
                 "Overview",
                 "Monte Carlo Simulation",
                 "Variance Reduction",
-                "Convergence & Efficiency"
+                "Convergence & Efficiency",
+                "Tail Risk & Drawdown",
+                "Jump-Diffusion"
             ]
         )
 
@@ -690,5 +697,9 @@ elif page == "Variance Reduction":
     variance_reduction(hero, style_chart, show_chart)
 elif page == "Convergence & Efficiency":
     convergence_efficiency(hero, style_chart, show_chart)
+elif page == "Tail Risk & Drawdown":
+    tail_risk(hero, style_chart, show_chart)
+elif page == "Jump-Diffusion":
+    jump_diffusion(hero, style_chart, show_chart)
 
 footer()
