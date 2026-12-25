@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512" height="512" viewBox="0 0 512 512">
+  <title>Monte Carlo Research Laboratory</title>
+
+  <rect width="512" height="512"
+        rx="106" fill="#10243E"/>
+
+  <g fill="none" stroke="#FFFFFF"
+     stroke-width="2" opacity="0.10">
+    <path d="M80 140H432 M80 256H432 M80 372H432"/>
+    <path d="M166 80V432 M256 80V432 M346 80V432"/>
+  </g>
+
+  <g fill="none" stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <path d="M82 256 L138 223 L187 239
+             L238 162 L286 182 L340 112
+             L385 137 L432 80"
+          stroke="#2DD4BF" stroke-width="15"/>
+
+    <path d="M82 256 L138 267 L187 214
+             L238 249 L286 227 L340 262
+             L385 205 L432 223"
+          stroke="#FFFFFF" stroke-width="13"/>
+
+    <path d="M82 256 L138 291 L187 276
+             L238 340 L286 311 L340 382
+             L385 353 L432 419"
+          stroke="#E8B958" stroke-width="15"/>
+
+  </g>
+
+  <circle cx="82" cy="256" r="21" fill="#FFFFFF"/>
+  <circle cx="432" cy="80" r="17" fill="#2DD4BF"/>
+  <circle cx="432" cy="223" r="17" fill="#FFFFFF"/>
+  <circle cx="432" cy="419" r="17" fill="#E8B958"/>
+</svg>
