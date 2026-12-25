@@ -17,6 +17,11 @@ from risk_workspaces import (
     jump_diffusion
 )
 
+from process_workspaces import (
+    correlation,
+    mean_reversion
+)
+
 from gbm import gbm_paths
 from benchmarks import gbm_moments
 from uncertainty import estimate_mean
@@ -154,7 +159,9 @@ def sidebar():
                 "Variance Reduction",
                 "Convergence & Efficiency",
                 "Tail Risk & Drawdown",
-                "Jump-Diffusion"
+                "Jump-Diffusion",
+                "Multi-Asset Correlation",
+                "Mean Reversion"
             ]
         )
 
@@ -701,5 +708,9 @@ elif page == "Tail Risk & Drawdown":
     tail_risk(hero, style_chart, show_chart)
 elif page == "Jump-Diffusion":
     jump_diffusion(hero, style_chart, show_chart)
+elif page == "Multi-Asset Correlation":
+    correlation(hero, style_chart, show_chart)
+elif page == "Mean Reversion":
+    mean_reversion(hero, style_chart, show_chart)
 
 footer()
