@@ -1,0 +1,76 @@
+name: Continuous integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      MPLBACKEND: Agg
+      PYTHONHASHSEED: "0"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Check dependency compatibility
+        run: python -m pip check
+
+      - name: Validate Python syntax
+        run: python -m compileall -q -x '(\.git|\.venv)' .
+
+      - name: Run automated tests
+        run: python -m pytest -q
+
+      - name: Validate documentation
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          for filename in [
+              "README.md",
+              "research/technical_report.md"
+          ]:
+              path = Path(filename)
+              text = path.read_text(encoding="utf-8")
+
+              links = re.findall(
+                  r'\]\((.*?)\)',
+                  text
+              )
+
+              for link in links:
+                  if link.startswith(("https://", "http://", "#")):
+                      continue
+
+                  target = path.parent / link.split("#")[0]
+
+                  assert target.exists(), (
+                      f"Missing link in {filename}: {link}"
+                  )
+
+              print(f"Validated {filename}")
+          PY
