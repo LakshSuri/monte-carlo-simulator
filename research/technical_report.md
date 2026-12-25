@@ -86,7 +86,7 @@ This parameterization produces the following expected terminal value.
 The analytical variance is
 
 ```math
-\operatorname{Var}(S_T)
+\mathrm{Var}(S_T)
 =
 S_0^2 e^{2\mu T}
 \left(e^{\sigma^2T}-1\right)
@@ -166,8 +166,8 @@ The variance-minimizing coefficient is
 
 ```math
 \beta^*=
-\frac{\operatorname{Cov}(X,C)}
-{\operatorname{Var}(C)}
+\frac{\mathrm{Cov}(X,C)}
+{\mathrm{Var}(C)}
 ```
 
 When the control is strongly correlated with the target variable,
@@ -534,7 +534,7 @@ The conditional expectation is
 The conditional variance is
 
 ```math
-\operatorname{Var}(X_t)
+\mathrm{Var}(X_t)
 =
 \frac{\sigma^2}{2\kappa}
 (1-e^{-2\kappa t})
@@ -578,7 +578,7 @@ the long-run mean.
 The stationary variance is
 
 ```math
-\lim_{t\to\infty}\operatorname{Var}(X_t)
+\lim_{t\to\infty}\mathrm{Var}(X_t)
 =
 \frac{\sigma^2}{2\kappa}
 ```
